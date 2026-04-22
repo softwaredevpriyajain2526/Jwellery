@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Heritage | Parag Jewellers | A Legacy of Excellence</title>
+    <meta name="description" content="Discover the rich heritage of Parag Jewellers. Four decades of master craftsmanship, timeless elegance, and a legacy of trust spanning generations.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.className = savedTheme + '-mode';
+        })();
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { 50:'#FFF9E6',100:'#FFF0BF',200:'#FFE699',300:'#FFDB6D',400:'#FFD24D',500:'var(--gold-500)',600:'#B8960F',700:'#8B7209',800:'#5E4D06',900:'#312803' },
+                        luxury: { 
+                            50:'#F8F6F3',
+                            100:'var(--luxury-100)',
+                            200:'var(--luxury-200)',
+                            300:'var(--luxury-300)',
+                            400:'var(--luxury-400)',
+                            500:'#998050',
+                            600:'#7A6640',
+                            700:'#5C4D30',
+                            800:'#3D3320',
+                            900:'#1F1A10' 
+                        },
+                        dark: { 
+                            50:'#2A2A2A',
+                            100:'#1E1E1E',
+                            200:'#171717',
+                            300:'#121212',
+                            400:'var(--dark-400)',
+                            500:'var(--dark-500)',
+                            600:'#050505',
+                            700:'#030303',
+                            800:'#020202',
+                            900:'#010101' 
+                        }
+                    },
+                    fontFamily: { playfair:['Playfair Display','serif'], cormorant:['Cormorant Garamond','serif'], montserrat:['Montserrat','sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --dark-500: #080808;
+            --dark-400: #0D0D0D;
+            --luxury-100: #F0ECE3;
+            --luxury-200: #E1D9C7;
+            --luxury-300: #C9B99A;
+            --luxury-400: #B19A6E;
+            --gold-500: #D4AF37;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(212, 175, 55, 0.15);
+            --nav-bg: rgba(8, 8, 8, 0.8);
+            --hero-grad: linear-gradient(135deg, rgba(8,8,8,0.95) 0%, rgba(18,18,18,0.85) 50%, rgba(8,8,8,0.95) 100%);
+        }
+
+        .light-mode {
+            --dark-500: #FDFBF7;
+            --dark-400: #F5F2ED;
+            --luxury-100: #1A160F;
+            --luxury-200: #2D271B;
+            --luxury-300: #5C4D30;
+            --luxury-400: #7A6640;
+            --gold-500: #B8960F;
+            --glass-bg: rgba(0, 0, 0, 0.02);
+            --glass-border: rgba(184, 150, 15, 0.12);
+            --nav-bg: rgba(253, 251, 247, 0.85);
+            --hero-grad: linear-gradient(135deg, rgba(253,251,247,0.95) 0%, rgba(245,242,237,0.85) 50%, rgba(253,251,247,0.95) 100%);
+        }
+
+        * { scrollbar-width: thin; scrollbar-color: var(--gold-500) var(--dark-500); }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--dark-500); color: var(--luxury-100); overflow-x: hidden; transition: background-color 0.5s ease, color 0.5s ease; }
+        .hero-gradient { background: var(--hero-grad); }
+        .gold-gradient { background: linear-gradient(135deg, #D4AF37 0%, #F5D060 50%, #D4AF37 100%); }
+        .light-mode .gold-gradient { background: linear-gradient(135deg, #B8960F 0%, #D4AF37 50%, #B8960F 100%); }
+        .gold-text { background: linear-gradient(135deg, #D4AF37, #F5D060, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .glass { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); transition: all 0.5s ease; }
+        .glass-card { background: var(--glass-bg); border: 1px solid var(--glass-border); transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); }
+        .glass-card:hover { background: rgba(212,175,55,0.08); border-color: rgba(212,175,55,0.35); transform: translateY(-8px); box-shadow: 0 25px 60px rgba(212,175,55,0.15); }
+        
+        .animate-on-scroll { opacity:0; transform:translateY(40px); transition:opacity 0.8s ease, transform 0.8s ease; }
+        .animate-on-scroll.visible { opacity:1; transform:translateY(0); }
+        
+        .nav-link { position:relative; }
+        .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:linear-gradient(90deg,#D4AF37,#F5D060); transition:width 0.3s ease; }
+        .nav-link:hover::after { width:100%; }
+        .nav-link.active::after { width:100%; }
+        
+        /* WhatsApp Button Styles */
+        .whatsapp-btn { position: fixed; bottom: 2rem; left: 2rem; z-index: 50; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .whatsapp-btn:hover { transform: scale(1.1) rotate(5deg); }
+        .whatsapp-pulse { position: absolute; inset: 0; background: #25D366; border-radius: 50%; opacity: 0.3; z-index: -1; animation: pulse-whatsapp 2s infinite; }
+        @keyframes pulse-whatsapp { 0% { transform: scale(1); opacity: 0.3; } 100% { transform: scale(1.6); opacity: 0; } }
+        
+        .luxury-btn { position:relative; overflow:hidden; transition:all 0.4s ease; }
+        .luxury-btn::before { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent); transition:left 0.5s ease; }
+        .luxury-btn:hover::before { left:100%; }
+        .luxury-btn:hover { box-shadow: 0 8px 30px rgba(212,175,55,0.4); transform:translateY(-2px); }
+        
+        .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent 0%, rgba(212,175,55,0.4) 15%, rgba(212,175,55,0.4) 85%, transparent 100%); transform: translateX(-50%); }
+        .timeline-dot { position: absolute; left: 50%; transform: translateX(-50%); width: 12px; height: 12px; border-radius: 50%; background: #D4AF37; box-shadow: 0 0 15px rgba(212,175,55,0.8); z-index: 10;}
+        
+        .divider-diamond { width:100%; text-align:center; position:relative; }
+        .divider-diamond::before,.divider-diamond::after { content:''; position:absolute; top:50%; width:calc(50% - 20px); height:1px; background:linear-gradient(90deg,transparent,rgba(212,175,55,0.4)); }
+        .divider-diamond::before { left:0; }
+        .divider-diamond::after { right:0; background:linear-gradient(270deg,transparent,rgba(212,175,55,0.4)); }
+
+        .sepia-img { filter: sepia(0.6) contrast(1.1) brightness(0.9); transition: filter 0.8s ease; }
+        .glass-card:hover .sepia-img { filter: sepia(0) contrast(1) brightness(1); }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-dark-500 flex items-center justify-center">
+        <div class="text-center">
+            <div class="w-20 h-20 border-2 border-gold-500 border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
+            <h2 class="font-playfair text-2xl gold-text tracking-[0.3em]">PARAG JEWELLERS</h2>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 glass py-3">
+        <div class="max-w-7xl mx-auto px-8 py-4">
+            <div class="flex items-center justify-between gap-8">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group flex-shrink-0">
+                    <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center group-hover:shadow-[0_0_25px_rgba(212,175,55,0.5)] transition-all duration-500">
+                        <span class="font-playfair text-dark-500 text-2xl font-bold">P</span>
+                    </div>
+                    <div>
+                        <h1 class="font-playfair text-2xl font-bold tracking-[0.2em] gold-text leading-none">PARAG</h1>
+                        <p class="text-[9px] tracking-[0.45em] text-gold-400/60 font-montserrat mt-0.5">JEWELLERS</p>
+                    </div>
+                </a>
+
+                <!-- Nav Links -->
+                <div class="hidden lg:flex items-center gap-10">
+                    <a href="index.html" class="nav-link text-[11px] tracking-[0.18em] text-luxury-300 hover:text-gold-400 transition-colors duration-300 font-montserrat font-medium uppercase">HOME</a>
+                    <a href="collections.html" class="nav-link text-[11px] tracking-[0.18em] text-luxury-300 hover:text-gold-400 transition-colors duration-300 font-montserrat font-medium uppercase">COLLECTIONS</a>
+                    <a href="heritage.html" class="nav-link text-[11px] tracking-[0.18em] text-gold-400 hover:text-gold-400 transition-colors duration-300 font-montserrat font-medium uppercase border-b border-gold-500">HERITAGE</a>
+                    <a href="craftsmanship.html" class="nav-link text-[11px] tracking-[0.18em] text-luxury-300 hover:text-gold-400 transition-colors duration-300 font-montserrat font-medium uppercase">CRAFTSMANSHIP</a>
+                    <a href="reviews.html" class="nav-link text-[11px] tracking-[0.18em] text-luxury-300 hover:text-gold-400 transition-colors duration-300 font-montserrat font-medium uppercase">REVIEWS</a>
+                    <a href="contact.html" class="nav-link text-[11px] tracking-[0.18em] text-luxury-300 hover:text-gold-400 transition-colors duration-300 font-montserrat font-medium uppercase">CONTACT</a>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3 flex-shrink-0">
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="w-10 h-10 rounded-full flex items-center justify-center text-gold-500 hover:bg-gold-500/10 transition-all duration-300 mr-2 border border-gold-500/20">
+                        <i class="fas fa-moon dark-icon"></i>
+                        <i class="fas fa-sun light-icon hidden"></i>
+                    </button>
+                    <a href="book-visit.html" class="hidden lg:block luxury-btn px-7 py-2.5 gold-gradient text-dark-500 text-[10px] tracking-[0.25em] font-bold rounded-full ml-2 uppercase">BOOK VISIT</a>
+                    <!-- Mobile menu button -->
+                    <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 rounded-full border border-gold-500/25 flex items-center justify-center text-gold-400 hover:bg-gold-500/10 transition-all">
+                        <i class="fas fa-bars text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="relative pt-44 pb-20 lg:pt-52 lg:pb-32 overflow-hidden border-b border-gold-500/10">
+        <div class="absolute inset-0">
+            <img src="images/jewelry_store.png" alt="Parag Jewellers Heritage" class="w-full h-full object-cover opacity-20 filter sepia-[0.3]">
+        </div>
+        <div class="hero-gradient absolute inset-0"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-3 mb-6 animate-on-scroll">
+                <div class="w-12 h-[1px] gold-gradient"></div>
+                <span class="text-gold-400 text-xs tracking-[0.4em] font-montserrat uppercase">Since 1985</span>
+                <div class="w-12 h-[1px] gold-gradient"></div>
+            </div>
+            <h1 class="font-playfair text-5xl md:text-7xl font-bold leading-tight mb-6 animate-on-scroll" style="transition-delay:0.1s">
+                <span class="text-luxury-100">A Legacy of </span><span class="gold-text">Excellence</span>
+            </h1>
+            <p class="font-cormorant text-xl text-luxury-300 max-w-2xl mx-auto animate-on-scroll" style="transition-delay:0.2s">Explore our four-decade journey of preserving royal aesthetics, championing unparalleled craftsmanship, and building generations of trust.</p>
+        </div>
+    </header>
+
+    <!-- The Parag Story -->
+    <section class="py-28 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative animate-on-scroll">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <div class="rounded-2xl overflow-hidden glass p-2 h-[300px]">
+                                <img src="images/gold_necklace.png" alt="Craftsmanship" class="w-full h-full object-cover rounded-xl sepia-img">
+                            </div>
+                            <div class="rounded-2xl overflow-hidden glass p-2 h-[200px]">
+                                <img src="images/jewelry_store.png" alt="Original Store" class="w-full h-full object-cover rounded-xl sepia-img" style="object-position: left;">
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-12">
+                            <div class="rounded-2xl overflow-hidden glass p-2 h-[250px]">
+                                <img src="images/gold_bracelet.png" alt="Traditional Design" class="w-full h-full object-cover rounded-xl sepia-img">
+                            </div>
+                            <div class="glass-card rounded-2xl p-6 text-center border-gold-500/30">
+                                <span class="font-playfair text-4xl font-bold gold-text">1st</span>
+                                <p class="text-xs text-luxury-400 tracking-wider mt-2 leading-relaxed">Generation of Artistry & Devotion</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-on-scroll" style="transition-delay: 0.2s;">
+                    <span class="text-gold-500 text-xs tracking-[0.4em] font-montserrat">OUR BEGINNINGS</span>
+                    <h2 class="font-playfair text-4xl md:text-5xl font-bold mt-4 mb-8"><span class="text-luxury-100">The Birth of a</span> <span class="gold-text">Tradition</span></h2>
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 rounded-full gold-gradient p-[1px]">
+                            <div class="w-full h-full bg-dark-500 rounded-full flex items-center justify-center font-playfair text-xl gold-text">PM</div>
+                        </div>
+                        <div>
+                            <p class="font-playfair text-xl text-luxury-100">Shri Parag Jain</p>
+                            <p class="text-xs tracking-[0.2em] text-gold-500/70">FOUNDER</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Journey -->
+    <section class="py-28 bg-dark-400 relative border-y border-gold-500/10" style="background: var(--dark-400);">
+        <div class="max-w-5xl mx-auto px-6 relative">
+            <div class="text-center mb-24 animate-on-scroll">
+                <span class="text-gold-500 text-xs tracking-[0.4em] font-montserrat">MILESTONES</span>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mt-4 mb-6"><span class="text-luxury-100">Our Journey Through</span> <span class="gold-text">Time</span></h2>
+                <div class="divider-diamond"><span class="text-gold-500">◆</span></div>
+            </div>
+
+            <div class="relative">
+                <div class="timeline-line hidden md:block"></div>
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between mb-20 animate-on-scroll">
+                    <div class="md:w-[45%] text-right pr-0 md:pr-12 mb-6 md:mb-0">
+                        <h3 class="font-playfair text-5xl gold-text mb-2">1985</h3>
+                        <h4 class="font-playfair text-xl text-luxury-100 mb-3">The Inception</h4>
+                        <p class="font-cormorant text-lg text-luxury-400">The first boutique opens its doors in Jaipur, laying the foundation for a legacy of uncompromising quality in 22K gold.</p>
+                    </div>
+                    <div class="timeline-dot top-1/2 -translate-y-1/2 hidden md:block"></div>
+                    <div class="md:w-[45%] pl-0 md:pl-12">
+                        <div class="glass-card rounded-2xl p-2"><img src="images/jewelry_store.png" alt="Inception" class="rounded-xl w-full h-48 object-cover sepia-img"></div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative flex flex-col md:flex-row-reverse items-center justify-between mb-20 animate-on-scroll">
+                    <div class="md:w-[45%] text-left pl-0 md:pl-12 mb-6 md:mb-0">
+                        <h3 class="font-playfair text-5xl gold-text mb-2">1998</h3>
+                        <h4 class="font-playfair text-xl text-luxury-100 mb-3">The Diamond Era</h4>
+                        <p class="font-cormorant text-lg text-luxury-400">Expansion into ultra-premium diamond jewelry, introducing IGI and GIA certified solitaire collections to our esteemed clientele.</p>
+                    </div>
+                    <div class="timeline-dot top-1/2 -translate-y-1/2 hidden md:block"></div>
+                    <div class="md:w-[45%] pr-0 md:pr-12">
+                        <div class="glass-card rounded-2xl p-2"><img src="images/diamond_ring.png" alt="Diamond Era" class="rounded-xl w-full h-48 object-cover sepia-img"></div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between mb-20 animate-on-scroll">
+                    <div class="md:w-[45%] text-right pr-0 md:pr-12 mb-6 md:mb-0">
+                        <h3 class="font-playfair text-5xl gold-text mb-2">2010</h3>
+                        <h4 class="font-playfair text-xl text-luxury-100 mb-3">The Polki Renaissance</h4>
+                        <p class="font-cormorant text-lg text-luxury-400">Revived the ancient Bikaneri craftsmanship, launching our acclaimed Heritage Bridal Collection featuring uncut diamonds (Polki).</p>
+                    </div>
+                    <div class="timeline-dot top-1/2 -translate-y-1/2 hidden md:block"></div>
+                    <div class="md:w-[45%] pl-0 md:pl-12">
+                        <div class="glass-card rounded-2xl p-2"><img src="images/gold_necklace.png" alt="Polki Renaissance" class="rounded-xl w-full h-48 object-cover sepia-img" style="filter: sepia(0.8) hue-rotate(5deg);"></div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="relative flex flex-col md:flex-row-reverse items-center justify-between animate-on-scroll">
+                    <div class="md:w-[45%] text-left pl-0 md:pl-12 mb-6 md:mb-0">
+                        <h3 class="font-playfair text-5xl gold-text mb-2">Today</h3>
+                        <h4 class="font-playfair text-xl text-luxury-100 mb-3">Modern Luxury</h4>
+                        <p class="font-cormorant text-lg text-luxury-400">Blending our deeply rooted heritage with avant-garde designs, serving clients globally with bespoke and masterpiece creations.</p>
+                    </div>
+                    <div class="timeline-dot top-1/2 -translate-y-1/2 hidden md:block"></div>
+                    <div class="md:w-[45%] pr-0 md:pr-12">
+                        <div class="glass-card rounded-2xl p-2"><img src="images/gold_earrings.png" alt="Modern Luxury" class="rounded-xl w-full h-48 object-cover sepia-img"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Philosophy -->
+    <section class="py-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 animate-on-scroll">
+                    <span class="text-gold-500 text-xs tracking-[0.4em] font-montserrat">OUR ETHOS</span>
+                    <h2 class="font-playfair text-4xl md:text-5xl font-bold mt-4 mb-8"><span class="text-luxury-100">The Pillars of</span> <span class="gold-text">Our House</span></h2>
+                    
+                    <div class="space-y-8 mt-10">
+                        <div class="flex gap-6">
+                            <div class="w-14 h-14 rounded-full border border-gold-500/30 flex items-center justify-center flex-shrink-0 text-gold-500 text-xl"><i class="fas fa-gem"></i></div>
+                            <div>
+                                <h4 class="font-playfair text-2xl text-luxury-100 mb-2">Uncompromising Purity</h4>
+                                <p class="font-cormorant text-lg text-luxury-400 leading-relaxed">Every gram of gold is strictly BIS Hallmarked. Every diamond is verified for cut, color, clarity, and carat by revered institutes.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-14 h-14 rounded-full border border-gold-500/30 flex items-center justify-center flex-shrink-0 text-gold-500 text-xl"><i class="fas fa-hands-holding-circle"></i></div>
+                            <div>
+                                <h4 class="font-playfair text-2xl text-luxury-100 mb-2">Ethical Sourcing</h4>
+                                <p class="font-cormorant text-lg text-luxury-400 leading-relaxed">We strictly adhere to the Kimberley Process. Our gems are conflict-free, and our precious metals are sourced responsibly with respect for the environment.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-14 h-14 rounded-full border border-gold-500/30 flex items-center justify-center flex-shrink-0 text-gold-500 text-xl"><i class="fas fa-handshake"></i></div>
+                            <div>
+                                <h4 class="font-playfair text-2xl text-luxury-100 mb-2">Generational Trust</h4>
+                                <p class="font-cormorant text-lg text-luxury-400 leading-relaxed">We don't just sell jewelry; we build relationships. Our transparent pricing and lifetime buyback policies ensure your investment is always secure.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 flex justify-center lg:justify-end animate-on-scroll">
+                    <div class="glass-card rounded-[2rem] p-4 max-w-md w-full relative">
+                        <div class="absolute -top-6 -left-6 w-24 h-24 rounded-full gold-gradient shadow-2xl flex items-center justify-center z-10 animate-bounce" style="animation-duration: 3s;">
+                            <i class="fas fa-award text-dark-500 text-3xl"></i>
+                        </div>
+                        <img src="images/jewelry_store.png" alt="Values" class="rounded-[1.5rem] w-full aspect-[4/5] object-cover" style="filter: sepia(0.2) saturate(1.2);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-20 pb-8 bg-dark-500 border-t border-gold-500/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center gap-3 mb-6"><div class="w-11 h-11 rounded-full gold-gradient flex items-center justify-center"><span class="font-playfair text-dark-500 text-xl font-bold">P</span></div><div><h3 class="font-playfair text-xl font-semibold tracking-[0.15em] gold-text">PARAG</h3><p class="text-[9px] tracking-[0.35em] text-gold-400/70 -mt-1">JEWELLERS</p></div></div>
+                    <p class="font-cormorant text-luxury-400 leading-relaxed mb-6">Crafting timeless elegance since 1985. Every piece tells a story of luxury, love, and legacy.</p>
+                    <div class="flex gap-4"><a href="#" class="w-10 h-10 rounded-full border border-gold-500/20 flex items-center justify-center hover:bg-gold-500/10 hover:border-gold-500/40 transition"><i class="fab fa-instagram text-gold-500 text-sm"></i></a><a href="#" class="w-10 h-10 rounded-full border border-gold-500/20 flex items-center justify-center hover:bg-gold-500/10 hover:border-gold-500/40 transition"><i class="fab fa-facebook-f text-gold-500 text-sm"></i></a><a href="#" class="w-10 h-10 rounded-full border border-gold-500/20 flex items-center justify-center hover:bg-gold-500/10 hover:border-gold-500/40 transition"><i class="fab fa-whatsapp text-gold-500 text-sm"></i></a></div>
+                </div>
+                <div>
+                    <h4 class="font-playfair text-lg text-luxury-100 mb-6">Quick Links</h4>
+                    <ul class="space-y-3 font-cormorant text-luxury-400">
+                        <li><a href="index.html" class="hover:text-gold-500 transition">Home</a></li>
+                        <li><a href="collections.html" class="hover:text-gold-500 transition">Collections</a></li>
+                        <li><a href="heritage.html" class="hover:text-gold-500 transition">Heritage</a></li>
+                        <li><a href="craftsmanship.html" class="hover:text-gold-500 transition">Craftsmanship</a></li>
+                        <li><a href="reviews.html" class="hover:text-gold-500 transition">Reviews</a></li>
+                        <li><a href="contact.html" class="hover:text-gold-500 transition">Contact</a></li>
+                        <li><a href="book-visit.html" class="hover:text-gold-500 transition">Book Visit</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-playfair text-lg text-luxury-100 mb-6">Services</h4>
+                    <ul class="space-y-3 font-cormorant text-luxury-400"><li><a href="#" class="hover:text-gold-500 transition">Jewelry Repair</a></li><li><a href="#" class="hover:text-gold-500 transition">Gold Exchange</a></li><li><a href="#" class="hover:text-gold-500 transition">Certification</a></li><li><a href="#" class="hover:text-gold-500 transition">Insurance Valuation</a></li></ul>
+                </div>
+                <div>
+                    <h4 class="font-playfair text-lg text-luxury-100 mb-6">Boutique</h4>
+                    <p class="font-cormorant text-luxury-400 mb-4">Visit us for a private consultation.</p>
+                    <a href="book-visit.html" class="inline-block py-2 border-b border-gold-500 text-gold-500 text-xs tracking-widest hover:text-luxury-100 transition-colors uppercase">Schedule Visit</a>
+                </div>
+            </div>
+            <div class="border-t border-gold-500/10 pt-8 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-luxury-400/60 tracking-wider">© 2026 Parag Jewellers. All Rights Reserved.</p>
+                <div class="flex gap-6 text-xs text-luxury-400/60 tracking-wider"><a href="#" class="hover:text-gold-500 transition">Privacy Policy</a><a href="#" class="hover:text-gold-500 transition">Terms of Service</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed Elements -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full gold-gradient flex items-center justify-center shadow-lg opacity-0 translate-y-4 transition-all duration-500 z-50 hover:shadow-[0_0_25px_rgba(212,175,55,0.5)]"><i class="fas fa-chevron-up text-dark-500"></i></button>
+
+    <!-- WhatsApp Chat Button -->
+    <a href="https://wa.me/919829000000" target="_blank" class="whatsapp-btn flex items-center justify-center w-14 h-14 bg-[#25D366] rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.3)] group">
+        <div class="whatsapp-pulse"></div>
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+        <!-- Tooltip -->
+        <span class="absolute left-16 bg-white text-dark-900 text-[10px] font-bold py-2 px-4 rounded-full opacity-0 translate-x-[-10px] group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none whitespace-nowrap shadow-xl">Chat with us</span>
+    </a>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => { setTimeout(() => { document.getElementById('preloader').style.opacity='0'; document.getElementById('preloader').style.pointerEvents='none'; setTimeout(() => document.getElementById('preloader').style.display='none', 500); }, 800); });
+        
+        // Theme Switcher Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const darkIcon = document.querySelector('.dark-icon');
+        const lightIcon = document.querySelector('.light-icon');
+        
+        function updateThemeUI(theme) {
+            if (theme === 'light') {
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+            } else {
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            }
+        }
+
+        updateThemeUI(localStorage.getItem('theme') || 'dark');
+
+        themeToggle.addEventListener('click', () => {
+            const isLight = document.documentElement.classList.toggle('light-mode');
+            const theme = isLight ? 'light' : 'dark';
+            localStorage.setItem('theme', theme);
+            updateThemeUI(theme);
+        });
+
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const btn = document.getElementById('backToTop');
+            if(window.scrollY > 50) { 
+                nav.classList.add('glass','py-3'); nav.classList.remove('py-5');
+                nav.style.background = 'var(--nav-bg)';
+            } else { 
+                nav.classList.remove('glass','py-3'); nav.classList.add('py-5'); 
+                nav.style.background = 'transparent';
+            }
+            if(window.scrollY > 500) { btn.style.opacity='1'; btn.style.transform='translateY(0)'; } else { btn.style.opacity='0'; btn.style.transform='translateY(16px)'; }
+        });
+        document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+        
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => { document.getElementById('mobileMenu').classList.toggle('hidden'); });
+        
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, {threshold:0.1});
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
